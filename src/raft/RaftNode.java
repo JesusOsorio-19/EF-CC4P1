@@ -35,7 +35,7 @@ public class RaftNode implements Runnable {
     public void start() {
         this.running = true;
         new Thread(this).start(); // Corre en su propio hilo
-        System.out.println("LOG: Módulo Raft iniciado en Worker " + nodeId);
+        System.out.println("Módulo Raft iniciado en Worker " + nodeId);
     }
 
     private void resetElectionTimeout() {

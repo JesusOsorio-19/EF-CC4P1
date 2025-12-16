@@ -49,7 +49,7 @@ public class TrainingClient {
             }
             
             long trainTime = System.currentTimeMillis();
-            System.out.println("✓ Entrenamiento local completado en: " + (trainTime - startTime) + " ms\n");
+            System.out.println("Entrenamiento local completado en: " + (trainTime - startTime) + " ms\n");
 
             // 4. FASE 2: SINCRONIZACIÓN DE PESOS (NUEVO)
             System.out.println("=== FASE 2: SINCRONIZACIÓN DE PESOS ===");
@@ -62,9 +62,9 @@ public class TrainingClient {
                 double[] weights = requestWeightsFrom(i);
                 if (weights != null) {
                     allWeights.add(weights);
-                    System.out.println("✓ Pesos recibidos de Worker " + i + " (" + weights.length + " valores)");
+                    System.out.println("Pesos recibidos de Worker " + i + " (" + weights.length + " valores)");
                 } else {
-                    System.err.println("✗ Error obteniendo pesos de Worker " + i);
+                    System.err.println("Error obteniendo pesos de Worker " + i);
                 }
             }
 
@@ -72,16 +72,16 @@ public class TrainingClient {
             if (allWeights.size() == numWorkers) {
                 System.out.println("\nPromediando pesos de " + numWorkers + " workers...");
                 double[] avgWeights = averageWeights(allWeights);
-                System.out.println("✓ Pesos promediados calculados");
+                System.out.println("Pesos promediados calculados");
                 
                 // 4.3 Distribuir pesos sincronizados a todos los workers
                 System.out.println("\nDistribuyendo pesos sincronizados...");
                 for (int i = 1; i <= numWorkers; i++) {
                     boolean success = sendFinalWeights(i, avgWeights);
                     if (success) {
-                        System.out.println("✓ Pesos enviados a Worker " + i);
+                        System.out.println("Pesos enviados a Worker " + i);
                     } else {
-                        System.err.println("✗ Error enviando pesos a Worker " + i);
+                        System.err.println("Error enviando pesos a Worker " + i);
                     }
                 }
                 
